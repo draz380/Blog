@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدونة التبرع الحديثة</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f7fa;
+      text-align: right;
+      overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0d6efd, #6610f2);
+      color: white;
+      padding: 100px 20px;
+      text-align: center;
+      border-radius: 20px;
+      margin-bottom: 40px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      animation: fadeInDown 1s ease forwards;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInDown { 0% { opacity: 0; transform: translateY(-20px); } 100% { opacity: 1; transform: translateY(0); } }
+
+    /* Cards */
+    .card {
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      opacity: 0;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    /* Buttons */
+    .btn-donate {
+      background: linear-gradient(90deg, #198754, #20c997);
+      color: white;
+      font-weight: bold;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .btn-donate:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    section h2 {
+      color: #0d6efd;
+      margin-bottom: 25px;
+      font-size: 2rem;
+    }
+
+    .promo-list li { margin-bottom: 12px; }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      padding: 30px 0;
+      background-color: #343a40;
+      color: white;
+      border-radius: 20px;
+    }
+
+    #visitor-count { font-size: 1.3rem; color: #0d6efd; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<!-- Hero Section -->
+<div class="hero container">
+  <h1>دليل شامل لإنشاء روابط التبرع</h1>
+  <p>تعلم إنشاء روابط التبرع على منصات متعددة، أفضل طرق الترويج، ونصائح عملية لزيادة التبرعات</p>
+</div>
+
+<!-- BitMedia Ad بعد Hero -->
+<div class="text-center my-4">
+  <script async src="https://go.bitmedia.io/invoke.js" data-zone="12345"></script>
+</div>
+
+<div class="container">
+
+  <!-- Platforms Section -->
+  <section id="platforms">
+    <h2 class="mb-4">أهم منصات التبرع</h2>
+
+    <!-- GoFundMe -->
+    <div class="card p-4 mb-4 platform-card">
+      <h4>1. GoFundMe</h4>
+      <p>منصة عالمية لجمع التبرعات الشخصية والخيرية.</p>
+      <ol>
+        <li>إنشاء حساب مجاني على <a href="https://www.gofundme.com/" target="_blank">GoFundMe</a>.</li>
+        <li>الضغط على "Start a Fundraiser".</li>
+        <li>كتابة وصف جذاب مع صورة أو فيديو.</li>
+        <li>نسخ الرابط ومشاركته على وسائل التواصل.</li>
+      </ol>
+      <div class="d-flex gap-2 mt-2">
+        <input type="text" id="gofundmeLink" value="https://www.gofundme.com/yourproject" class="form-control" readonly>
+        <button class="btn btn-primary" onclick="copyLink('gofundmeLink')">نسخ الرابط</button>
+      </div>
+    </div>
+
+    <!-- PayPal -->
+    <div class="card p-4 mb-4 platform-card">
+      <h4>2. PayPal</h4>
+      <p>وسيلة سهلة وآمنة لجمع التبرعات.</p>
+      <ol>
+        <li>إنشاء حساب على <a href="https://www.paypal.com/donate" target="_blank">PayPal</a>.</li>
+        <li>إنشاء زر تبرع ونسخ الرابط.</li>
+      </ol>
+      <div class="d-flex gap-2 mt-2">
+        <input type="text" id="paypalLink" value="https://www.paypal.com/donate/yourproject" class="form-control" readonly>
+        <button class="btn btn-primary" onclick="copyLink('paypalLink')">نسخ الرابط</button>
+      </div>
+    </div>
+
+    <!-- Patreon -->
+    <div class="card p-4 mb-4 platform-card">
+      <h4>3. Patreon</h4>
+      <p>مناسب للمبدعين والمشاريع المستمرة.</p>
+      <ol>
+        <li>إنشاء حساب كمبدع على <a href="https://www.patreon.com/" target="_blank">Patreon</a>.</li>
+        <li>إنشاء صفحة مشروعك مع مستويات الدعم.</li>
+      </ol>
+      <div class="d-flex gap-2 mt-2">
+        <input type="text" id="patreonLink" value="https://www.patreon.com/yourproject" class="form-control" readonly>
+        <button class="btn btn-primary" onclick="copyLink('patreonLink')">نسخ الرابط</button>
+      </div>
+    </div>
+
+    <!-- Ko-fi -->
+    <div class="card p-4 mb-4 platform-card">
+      <h4>4. Ko-fi</h4>
+      <p>منصة لجمع التبرعات الصغيرة لدعم المشاريع الفردية والمبدعين.</p>
+      <ol>
+        <li>إنشاء حساب مجاني على <a href="https://ko-fi.com/" target="_blank">Ko-fi</a>.</li>
+        <li>مشاركة الرابط على شبكات التواصل.</li>
+      </ol>
+      <div class="d-flex gap-2 mt-2">
+        <input type="text" id="kofiLink" value="https://ko-fi.com/yourproject" class="form-control" readonly>
+        <button class="btn btn-primary" onclick="copyLink('kofiLink')">نسخ الرابط</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Promotion Section -->
+  <section id="promotion-sites" class="mt-5">
+    <h2>أفضل مواقع الترويج</h2>
+    <div class="card p-4 mb-3 platform-card">
+      <ul class="promo-list">
+        <li><strong>فيسبوك:</strong> مجموعات وصفحات متخصصة.</li>
+        <li><strong>إنستجرام:</strong> قصص ومنشورات وفيديوهات جذابة.</li>
+        <li><strong>تويتر:</strong> تغريدات قصيرة مع هاشتاغات مناسبة.</li>
+        <li><strong>تيك توك:</strong> فيديوهات قصيرة ممتعة وشرح المشروع.</li>
+        <li><strong>لينكدإن:</strong> نشر المشروع للمحترفين.</li>
+        <li><strong>منتديات ومجتمعات متخصصة:</strong> المشاركة بطريقة محترمة.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Tips Section -->
+  <section id="tips" class="mt-5">
+    <h2>نصائح عملية لزيادة التبرعات</h2>
+    <div class="card p-4 mb-3 platform-card">
+      <ul>
+        <li>اكتب قصة صادقة ومؤثرة.</li>
+        <li>استخدم صور وفيديوهات عالية الجودة.</li>
+        <li>شارك تحديثات منتظمة عن المشروع.</li>
+        <li>كن شفافًا مع المتبرعين.</li>
+        <li>حسّن صفحة التبرع لتكون سهلة وسريعة التحميل.</li>
+        <li>قدم شكرًا ومكافآت بسيطة للمتبرعين.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Visitor Count -->
+  <div class="text-center mt-3 mb-2" id="visitor-count">
+    <strong>عدد الزوار:</strong> <span id="count">0</span>
+  </div>
+
+</div>
+
+<footer>
+  &copy; 2025 مدونة التبرع - جميع الحقوق محفوظة
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Scroll animation
+  const cards = document.querySelectorAll('.platform-card');
+  const observer = new IntersectionObserver((entries, observer)=>{
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.style.opacity = 1;
+        entry.target.style.animation = 'fadeInUp 1s ease forwards';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  cards.forEach(card => observer.observe(card));
+
+  // Copy link function
+  function copyLink(id){
+    const link = document.getElementById(id);
+    link.select();
+    link.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(link.value);
+    alert('تم نسخ الرابط!');
+  }
+
+  // Visitor count
+  const namespace = "donation_blog";
+  const key = "visitor_counter";
+  fetch(`https://api.countapi.xyz/hit/${namespace}/${key}`)
+    .then(res => res.json())
+    .then(data => { document.getElementById("count").textContent = data.value; })
+    .catch(err => console.log(err));
+</script>
+
+</body>
+</html>
